@@ -44,6 +44,10 @@ const chars = [...text].length;
 if (chars < 1 || chars > 280)
   throw new Error(`char count ${chars} outside 1-280`);
 if (text.trim().length === 0) throw new Error("entry is whitespace only");
+// Single-line guard: a hidden newline would let a second sentence ride
+// along inside what the gate counts as one line of text.
+if (/[\n\r]/.test(text))
+  throw new Error("entry must be a single line with no line breaks");
 // Single-sentence guard: exactly one sentence terminator, at the end.
 const terminators = (text.match(/[.!?]/g) ?? []).length;
 if (terminators !== 1 || !text.endsWith("."))
